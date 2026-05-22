@@ -48,6 +48,12 @@ Un fichier `web.config` est fourni pour IIS.
 
 PDF.js et le worker OCR sont inclus dans le dossier `vendor/`.
 
+Le worker PDF.js doit aussi être publié :
+
+```text
+vendor/pdfjs/pdf.worker.min.mjs
+```
+
 Au premier OCR, Tesseract peut télécharger son moteur et les langues depuis :
 
 ```text
@@ -60,4 +66,3 @@ Si ces domaines sont bloqués par l'entreprise, demander à l'IT de les autorise
 ## Confidentialité
 
 Les PDF sélectionnés par l'utilisateur sont lus localement dans le navigateur. L'application ne téléverse pas les justificatifs sur le serveur d'hébergement.
-

@@ -7,6 +7,10 @@
   <script type="module">
     import * as pdfjsLib from "./vendor/pdfjs/pdf.min.mjs";
     window.pdfjsLib = pdfjsLib;
+    window.pdfjsWorkerSrc = new URL("./vendor/pdfjs/pdf.worker.min.mjs", window.location.href).href;
+    if (pdfjsLib.GlobalWorkerOptions) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = window.pdfjsWorkerSrc;
+    }
   </script>
   <script defer src="./vendor/tesseract/tesseract.min.js"></script>
   <style>
@@ -753,7 +757,7 @@
           clearInterval(timer);
           log("Bibliothèques prêtes: PDF, OCR et export Excel.");
           try {
-            window.pdfjsLib.GlobalWorkerOptions.workerSrc = "";
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = window.pdfjsWorkerSrc || new URL("./vendor/pdfjs/pdf.worker.min.mjs", window.location.href).href;
           } catch (error) {
             log("PDF.js utilisera le mode sans worker.");
           }
